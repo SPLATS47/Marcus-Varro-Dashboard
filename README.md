@@ -6,7 +6,6 @@ Persönliches Rollenspiel-Dashboard für **The Elder Scrolls V: Skyrim Special E
 
 ### [⚜️ Dashboard öffnen](https://splats47.github.io/Marcus-Varro-Dashboard/)
 
-Der aktuelle Spielfortschritt wird über eine separate JSON-Datei geladen.
 
 ---
 
