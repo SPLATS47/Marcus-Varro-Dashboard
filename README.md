@@ -10,6 +10,6 @@ Der aktuelle Spielfortschritt wird über eine separate JSON-Datei geladen.
 
 ---
 
-**Version 4.0** · Stable Release · 16.12.2026
+**Version 4.0** · Stable Release · 16.12.2026 · [Changelog](CHANGELOG.md)
 
 © 2026 SPLATS47 · Haus Varro
