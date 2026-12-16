@@ -4,6 +4,7 @@
 
 ### 🟢 Hinzugefügt
 
+- **CL043** · Dezente Plus- und Minusangaben zeigen Änderungen gegenüber dem letzten Spielstand. Die letzten beiden Wertestände bleiben lokal im Browser gespeichert.
 - Individuelle Wappen, Siegel und Kategoriesymbole
 - Animierte Kennzahlen und Fortschrittsanzeigen
 - Interaktiver Familienstammbaum
@@ -22,6 +23,7 @@
 
 ### 🟡 Geändert
 
+- **CL044** · „Immobilien & Besitztümer“ zeigt beim Öffnen nur die drei Wappen. Ein Klick öffnet, wechselt oder schließt die Details.
 - Gesamtes Dashboard optisch vereinheitlicht und vereinfacht
 - Header neu strukturiert
 - Charakterprofil überarbeitet
