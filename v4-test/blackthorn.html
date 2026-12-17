@@ -1,0 +1,40 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Blackthorn · Haus Varro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352921,#151416 65%);color:#e2c083;text-align:center;font:16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(92%,460px);padding:30px 0}small{letter-spacing:.23em;font-size:12px}h1{font:42px Georgia;margin:12px 0 32px}section{border:1px solid #625037;background:#211e20;border-radius:14px;padding:18px}h2{font:bold 17px system-ui;margin:0;text-align:left;color:#c5a059}button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}button:focus-visible{outline:2px solid gold}.crest{margin:26px auto 10px;display:grid;justify-items:center;gap:6px}.crest img{width:98px;filter:drop-shadow(0 0 9px #ce902844);transition:.3s}.crest:hover img{transform:translateY(-3px);filter:drop-shadow(0 0 14px #ce90287a)}.crest b{color:#f6e8d2;font:21px Georgia}p{font-size:13px;color:#c4b397}dialog{border:none;background:none;overflow:visible;margin:auto;padding:0;color:#ebd39e;max-width:none;max-height:none}dialog::backdrop{background:#090707e8;backdrop-filter:blur(4px)}#sheet{width:min(90vw,53svh,740px);aspect-ratio:2/3;position:relative;isolation:isolate;filter:drop-shadow(0 10px 24px #000b)}#paper{width:100%;display:block;cursor:zoom-in}i{position:absolute;height:4.2%;width:105%;left:-2.5%;border-radius:1%/45%;background:linear-gradient(90deg,#552c13,#ad7034 1%,transparent 3% 97%,#ad7034 99%,#552c13),linear-gradient(#805123,#d39749 11%,#f8d499 31%,#ffedbd 42%,#daa35d 74%,#96521b 92%,#603915);box-shadow:0 3px 6px #35180280;pointer-events:none;opacity:0}#top{top:0}#bottom{bottom:0}#close{position:absolute;right:0;bottom:calc(100% + 6px);font-size:24px;width:44px;height:44px;border-radius:50%;background:#231e1a;border:1px solid #846536}#gleam{position:absolute;inset:67% 42% 20% 39%;border-radius:50%;background:linear-gradient(116deg,transparent 42%,#ffe8b98a 50%,transparent 58%) 100% 0/400% 100%;mix-blend-mode:screen;pointer-events:none;opacity:0}dialog.zoom{width:100vw;height:100dvh;overflow:auto}dialog.zoom #sheet{width:max(145vw,690px);margin:52px auto}dialog.zoom #paper{cursor:zoom-out}dialog.zoom #close{position:fixed;top:6px;right:12px;z-index:5}body:has(dialog[open]){overflow:hidden}@media(max-height:500px){#close{right:-50px;bottom:auto;top:0}}
+.pair{display:grid;grid-template-columns:1fr 1fr}.crest img{max-width:100%}dialog.h #gleam{top:63%;bottom:24%}dialog.pale #gleam{top:57%;bottom:31%}#ledger{width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain}
+#volume{width:min(94vw,117svh,1536px);aspect-ratio:3/2;position:relative;display:block;padding:0;perspective:1800px;cursor:zoom-in;margin:auto}
+#ledger[open]{display:flex;padding:54px 0}
+#ledger.large #volume{width:max(145vw,1050px);cursor:zoom-out;flex:none}
+#volume span{position:absolute;inset:0 50% 0 0;background:url(../assets/documents/properties/blackthorn.png) left center/200% 100%;backface-visibility:hidden}
+#volume .right{inset:0 0 0 50%;background-position:right}
+#leaf{position:absolute;inset:0 50% 0 0;transform-origin:right;transform-style:preserve-3d}
+#leaf span{inset:0}
+#leaf .cover{transform:rotateY(180deg);background:radial-gradient(ellipse,#214936,#071e17);border:4px double #c5a059;border-radius:0 3% 3% 0;display:grid;place-content:center;justify-items:center;gap:10px;font:clamp(16px,3vw,48px) Georgia;box-shadow:inset 12px 0 18px #0007}
+.cover img{width:35%}
+#exitBook{position:fixed;right:12px;top:8px;font-size:30px;background:#201b19;border-radius:50%;width:44px;height:44px}
+#volume{flex:none}</style>
+<main><small>HIMMELSRAND · 4Ä 201</small><h1>Marcus Varro</h1><section style="margin-bottom:18px"><h2>▾　05 · Immobilien &amp; Besitztümer</h2><button class="crest" id="estate" aria-haspopup="dialog"><img src="../assets/crests/blackthorn-cl057.webp" alt=""><b>Blackthorn</b>Gründungsbuch</button></section><p>Tippe auf das Wappen, um das Buch zu öffnen.</p><noscript>Für die Animation die HTML-Datei in einem Browser öffnen.</noscript></main>
+<dialog id="ledger" aria-label="Gründungsbuch Blackthorn"><button id="volume" aria-label="Lageplan und Gründungsbuch von Marcus Varro vergrößern oder verkleinern"><span class="right"></span><div id="leaf"><span></span><span class="cover"><img src="../assets/crests/blackthorn-cl057.webp" alt="">Blackthorn</span></div></button><button id="exitBook" aria-label="Schließen">×</button></dialog><script>const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');let seq=0;const ledger=$('ledger'),volume=$('volume'),leaf=$('leaf');
+let shift,motion,leaving=false;
+function turnBook(back){
+ motion?.cancel();shift?.cancel();
+ if(reduced.matches||!leaf.animate){if(back)ledger.close();return}
+ motion=leaf.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(0deg)'}],{duration:back?850:1650,easing:'cubic-bezier(.42,.05,.22,1)',direction:back?'reverse':'normal',fill:'both'});
+ shift=volume.animate([{transform:"translateX(-25%)"},{transform:"translateX(0)"}],motion.effect.getTiming());
+ if(back)motion.onfinish=()=>ledger.close()
+}
+$('estate').onclick=async()=>{
+ const ticket=++seq,img=new Image();img.src='../assets/documents/properties/blackthorn.png';
+ try{await img.decode()}catch{document.querySelector('main p').textContent='Gründungsbuch konnte nicht geladen werden.';return}
+ if(ticket!==seq)return;
+ leaving=false;ledger.showModal();turnBook(false)
+};
+function closeBook(){
+ if(leaving)return;leaving=true;ledger.classList.remove('large');ledger.scrollTo(0,0);
+ if(motion?.playState==='running'){motion.onfinish=()=>ledger.close();motion.reverse();shift.reverse()}else turnBook(true)
+}
+$('exitBook').onclick=closeBook;
+ledger.oncancel=e=>{e.preventDefault();closeBook()};
+ledger.onclick=e=>{if(e.target===ledger)closeBook()};
+volume.onclick=()=>{if(leaving)return;const big=ledger.classList.toggle('large');ledger.scrollTo(big?ledger.scrollWidth-ledger.clientWidth:0,0)};
+</script></html>
