@@ -51,12 +51,6 @@ function draw(t){
    ctx.rotate(sign*(t*2.7+i));ctx.drawImage(mist,-215,-135,430,270);ctx.restore()
   }
  }
- const lines=[ [165,240],[254,275],[275,295],[299,338],[339,364],[368,389],[389,408],[415,435],[436,456],[456,477],[498,518],[526,604] ]
- for(const [i,[y,end]] of lines.entries()){
-  const a=clamp(1-Math.abs(t-(.38+i*.048))/.105)
-  if(!a)continue
-  ctx.globalAlpha=a*.92;ctx.drawImage(img,0,y*img.naturalHeight/700,img.naturalWidth,(end-y)*img.naturalHeight/700,0,y,560,end-y)
- }
  ctx.globalAlpha=1
 }
 function tick(now){
