@@ -1,0 +1,29 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Weißlauf · Haus Varro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352921,#151416 65%);color:#e2c083;text-align:center;font:16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(92%,460px);padding:30px 0}small{letter-spacing:.23em;font-size:12px}h1{font:42px Georgia;margin:12px 0 32px}section{border:1px solid #625037;background:#211e20;border-radius:14px;padding:18px}h2{font:bold 17px system-ui;margin:0;text-align:left;color:#c5a059}button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}button:focus-visible{outline:2px solid gold}#crest{margin:26px auto 10px;display:grid;justify-items:center;gap:6px}#crest img{width:98px;filter:drop-shadow(0 0 9px #ce902844);transition:.3s}#crest:hover img{transform:translateY(-3px);filter:drop-shadow(0 0 14px #ce90287a)}#crest b{color:#f6e8d2;font:21px Georgia}p{font-size:13px;color:#c4b397}dialog{border:none;background:none;overflow:visible;margin:auto;padding:0;color:#ebd39e;max-width:none;max-height:none}dialog::backdrop{background:#090707e8;backdrop-filter:blur(4px)}#sheet{width:min(90vw,53svh,740px);aspect-ratio:2/3;position:relative;isolation:isolate;filter:drop-shadow(0 10px 24px #000b)}#paper{width:100%;display:block;cursor:zoom-in}i{position:absolute;height:4.2%;width:105%;left:-2.5%;border-radius:1%/45%;background:linear-gradient(90deg,#552c13,#ad7034 1%,transparent 3% 97%,#ad7034 99%,#552c13),linear-gradient(#805123,#d39749 11%,#f8d499 31%,#ffedbd 42%,#daa35d 74%,#96521b 92%,#603915);box-shadow:0 3px 6px #35180280;pointer-events:none;opacity:0}#top{top:0}#bottom{bottom:0}#close{position:absolute;right:0;bottom:calc(100% + 6px);font-size:24px;width:44px;height:44px;border-radius:50%;background:#231e1a;border:1px solid #846536}#gleam{position:absolute;inset:67% 42% 20% 39%;border-radius:50%;background:linear-gradient(116deg,transparent 42%,#ffe8b98a 50%,transparent 58%) 100% 0/400% 100%;mix-blend-mode:screen;pointer-events:none;opacity:0}dialog.zoom{width:100vw;height:100dvh;overflow:auto}dialog.zoom #sheet{width:max(145vw,690px);margin:52px auto}dialog.zoom #paper{cursor:zoom-out}dialog.zoom #close{position:fixed;top:6px;right:12px;z-index:5}body:has(dialog[open]){overflow:hidden}@media(max-height:500px){#close{right:-50px;bottom:auto;top:0}}
+</style>
+<main><small>HIMMELSRAND · 4Ä 201</small><h1>Marcus Varro</h1><section><h2>▾　07 · Thanentitel</h2><button id="crest" aria-label="Ernennungsurkunde öffnen" aria-haspopup="dialog"><img src="../assets/crests/weisslauf-cl047.webp" alt=""><b>Weißlauf</b>Thane</button></section><p>Tippe auf das Wappen, um die Urkunde zu öffnen.</p><noscript>Für die Animation die HTML-Datei in einem Browser öffnen.</noscript></main>
+<dialog id="doc" aria-label="Ernennungsurkunde von Weißlauf"><div id="sheet"><img id="paper" src="../assets/documents/thane/weisslauf.png" alt="Balgruuf der Ältere ernennt Marcus Varro im Jahre 201 der Vierten Ära zum Thane von Weißlauf." tabindex="0" role="button" aria-label="Urkunde vergrößern oder verkleinern"><i id="top"></i><i id="bottom"></i><div id="gleam"></div></div><button id="close" aria-label="Schließen" autofocus>×</button></dialog>
+<script>
+const $=id=>document.getElementById(id),d=$('doc'),p=$('paper'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let closing=false,anims=[];
+function roll(back){
+ anims.forEach(a=>a.cancel());anims=[];
+ if(reduced.matches||!p.animate){if(back)d.close();return}
+ const options={duration:back?900:1650,easing:'cubic-bezier(.43,.05,.22,1)',fill:'both',direction:back?'reverse':'normal'};
+ function play(el,frames,opt=options){const a=el.animate(frames,opt);anims.push(a);return a}
+ const a=play(p,[{clipPath:'inset(49.8% 0)'},{clipPath:'inset(0% 0)'}]);
+ for(const [id,sign] of [['top',1],['bottom',-1]]){
+ const y=sign*(.5/.042-1)*100;
+ play($(id),[{transform:'translateY('+y+'%)',opacity:1},{opacity:1,offset:.87},{transform:'translateY(0%)',opacity:0}])}
+ play($('sheet'),[{opacity:0},{opacity:1,offset:.06},{opacity:1}]);
+ if(back)a.onfinish=()=>d.close();
+ else play($('gleam'),[{opacity:0,backgroundPosition:'100% 0'},{opacity:.75},{opacity:0,backgroundPosition:'0% 0'}],{delay:1490,duration:620});
+}
+$('crest').onclick=()=>{closing=false;d.showModal();roll(false)};
+function shut(){if(closing)return;closing=true;d.classList.remove('zoom');d.scrollTo(0,0);
+if(anims.length&&anims[0].playState==='running'){anims[0].onfinish=()=>d.close();anims.slice(0,4).forEach(a=>a.reverse());anims[4]?.cancel()}else roll(true)}
+$('close').onclick=shut;d.oncancel=e=>{e.preventDefault();shut()};d.onclick=e=>{if(e.target===d)shut()};
+p.onclick=()=>{if(closing)return;d.classList.toggle('zoom');d.scrollTo((d.scrollWidth-d.clientWidth)/2,0)};
+p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();p.click()}};
+</script></html>
