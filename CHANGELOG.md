@@ -1,5 +1,30 @@
 # 📜 Changelog
 
+## V4.1 – 18.12.2026
+
+### 🟢 Hinzugefügt
+
+- 22 animierte Dokumente für neun Thanentitel, drei Besitztümer und zehn Fraktionen
+- Varianten je nach Jarl, Bestienblut und Vampirismus
+- Dezentes „Neu“ bei Erwerb, Rangwechsel oder Statusänderung für genau einen Spielstandvergleich
+- Fünf Fraktionsstatus mit farbiger Kennzeichnung und Sperre bei endgültiger Gegenentscheidung
+- Erklärung des Legendär-Symbols per Maus oder Fingertipp
+
+### 🟡 Geändert
+
+- Dokumente direkt über Wappen und bestehende Einträge öffnen
+- Fortschritt nach einem Legendär-Aufstieg ab Stufe 15 berechnen
+- Änderungen bei Attributen und Vermögen rechts neben dem Wert anzeigen
+- Prozentänderungen mit % kennzeichnen
+- Immobiliennamen unter den Wappen und Bardenakademie mittig in der letzten Reihe
+- Spielstand im Kopfbereich laden und „Haus Varro“ im Footer hervorheben
+
+### 🔴 Entfernt
+
+- Separate Dokumentenschaltflächen
+- Änderungswerte bei Fehlbeträgen der Vermögensziele und bei Ehe- und Familientagen
+- Levelvergleich und „Master Dashboard“ im Footer
+
 ## V4.0 – 16.12.2026
 
 ### 🟢 Hinzugefügt

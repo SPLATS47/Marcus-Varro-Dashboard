@@ -2,13 +2,8 @@
 
 *Himmelsrand · 4. Ära 201*
 
-Persönliches Rollenspiel-Dashboard für **The Elder Scrolls V: Skyrim Special Edition** zur Dokumentation der Charakterentwicklung, des Vermögens, der Besitztümer und des gesellschaftlichen Aufstiegs von Marcus Varro.
+Marcus Varros persönliches Rollenspiel-Dashboard für Skyrim Special Edition. Lade deinen JSON-Spielstand, um seine Entwicklung zu verfolgen und freigeschaltete Dokumente zu öffnen.
 
-### [⚜️ Dashboard öffnen](https://splats47.github.io/Marcus-Varro-Dashboard/)
-
-
----
-
-**Version 4.0** · Stable Release · 16.12.2026 · [Changelog](CHANGELOG.md)
+[Dashboard öffnen](https://splats47.github.io/Marcus-Varro-Dashboard/) · **V4.1** · [Changelog](https://github.com/SPLATS47/Marcus-Varro-Dashboard/blob/main/CHANGELOG.md)
 
 © 2026 SPLATS47 · Haus Varro
