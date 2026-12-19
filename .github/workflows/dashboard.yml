@@ -18,16 +18,14 @@ jobs:
       - name: Bilder und Referenzen prüfen
         run: |
           python3 -m venv "$RUNNER_TEMP/images"
-          "$RUNNER_TEMP/images/bin/pip" install --only-binary=:all: Pillow
+          "$RUNNER_TEMP/images/bin/pip" install --only-binary=:all: Pillow playwright
           "$RUNNER_TEMP/images/bin/python" v4.2/tests/assets.py
       - name: Browser und mobile Ansicht
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/web.log 2>&1 &
           trap 'kill $!' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/v4.2/build.json
-          google-chrome --headless --disable-gpu --virtual-time-budget=40000 --dump-dom http://127.0.0.1:8765/v4.2/tests/browser.html > /tmp/qa.html
-          grep -F 'id="result"' /tmp/qa.html
-          grep -F '<body data-test="passed">' /tmp/qa.html
+          "$RUNNER_TEMP/images/bin/python" v4.2/tests/browser.py
       - name: Geprüften Stand sichern
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
