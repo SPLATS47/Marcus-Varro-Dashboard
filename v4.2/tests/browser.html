@@ -1,0 +1,44 @@
+<!doctype html><html lang="de"><meta charset="UTF-8"><title>V4.2 · Funktionstest mit Beispieldaten</title>
+<style>body{background:#161516;color:#e3c88a;font:16px system-ui}iframe{border:0;max-width:100%;height:760px}</style>
+<h1>V4.2 · Funktionstest</h1>
+<p id="result">Test läuft …</p>
+<iframe name="dashboardTest" title="Test mit Beispieldaten" width="375" src="../index.html"></iframe>
+<script>
+const frame=document.querySelector('iframe'),result=document.querySelector('#result')
+window.addEventListener('load',async()=>{
+ const win=frame.contentWindow,doc=frame.contentDocument
+ const check=(condition,label)=>{if(!condition)throw Error(label)}
+ try{
+  const file=await (await fetch('sample.json')).text()
+  const picker=doc.querySelector('#load')
+  const transfer=new DataTransfer()
+  transfer.items.add(new File([file],'example.json',{type:'application/json'}))
+  picker.files=transfer.files
+  picker.dispatchEvent(new Event('change',{bubbles:true}))
+  for(let n=0;n<100&&!doc.querySelector('#homes41');n++)await new Promise(r=>setTimeout(r,40))
+  check(doc.querySelectorAll('main>details').length===8,'Import: '+doc.querySelector('#status').textContent)
+  const section=doc.querySelector('#section4')
+  section.open=true
+  const homes=doc.querySelector('#homes41')
+  check(homes.querySelector('summary').offsetHeight>0,'Untermenü verborgen')
+  homes.querySelector('summary').click()
+  check(homes.querySelectorAll('.homeRow41').length===2,'Anzahl')
+  check(homes.innerText.includes('3.000 S'),'Summe')
+  for(const button of section.querySelectorAll('[data-estate]')){
+   button.click()
+   check(doc.querySelector('#estateDetails').innerText.includes('Reingewinn'),'Detailansicht')
+   check(homes.offsetHeight>0&&homes.open,'Häuser nach Auswahl')
+  }
+  check(doc.querySelector('#familyHost').shadowRoot.querySelectorAll('.kids button').length===6,'Familie')
+  check(doc.querySelector('[data-scroll41="3"]'),'Urkunde')
+  check(doc.querySelectorAll('#skillList article').length===18,'Fertigkeiten')
+  for(const w of [320,375,1200]){
+   frame.width=w
+   check(homes.scrollWidth<=homes.clientWidth+2,'Überlauf '+w)
+  }
+  frame.width=375
+  result.textContent='Bestanden · 8 Bereiche, 18 Fertigkeiten, 6 Kinderplätze, 2 Testhäuser, 3 Wappen und Urkunde.'
+  document.body.dataset.test='passed'
+ }catch(e){result.textContent='Fehler · '+e.message;document.body.dataset.test='failed'}
+})
+</script></html>
