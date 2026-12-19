@@ -67,7 +67,7 @@ document.addEventListener('click',async e=>{
  if(!b||busy||d.open||!nightReady(s?.factions[1]))return
  busy=true
  try{
- if(!img.src)img.src='../assets/documents/factions/nachtigallen.png'
+ if(!img.src)img.src='assets/documents/factions/nachtigallen.png'
  await img.decode()
  if(!b.isConnected||!nightReady(s?.factions[1]))return
  time=reduce.matches?1:0;draw(time);d.showModal();document.body.classList.add('reading41');run(1)

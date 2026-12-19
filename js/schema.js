@@ -8,7 +8,7 @@ const fields = {
 }
 const portraitPath = key => {
   requireValue(/^[a-z0-9-]+$/.test(key),'Porträtkennung prüfen.')
-  return '../assets/portraits/'+key+'.webp'
+  return 'assets/portraits/'+key+'.webp'
 }
 function normalizeSave(data){
   requireValue(data?.version===4,'Bitte einen V4-Spielstand laden.')

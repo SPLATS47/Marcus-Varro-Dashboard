@@ -3,7 +3,7 @@ from pathlib import Path
 import os, re, sys, xml.etree.ElementTree as ET
 
 app = Path(__file__).resolve().parents[1]
-repo = app.parent
+repo = app
 files = [app/'index.html', *sorted((app/'js').glob('*.js')), *sorted((app/'css').glob('*.css'))]
 source = '\n'.join(f.read_text() for f in files)
 expected = set(re.findall(r'assets/[A-Za-z0-9_./-]+\.(?:webp|png|svg)', source))

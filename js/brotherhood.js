@@ -87,7 +87,7 @@ function tick(now){
 }
 async function openLetter(trigger){
  if(mode!=='idle')return
- mode='loading';if(!im.src)im.src='../assets/documents/factions/dunkle-bruderschaft.png'
+ mode='loading';if(!im.src)im.src='assets/documents/factions/dunkle-bruderschaft.png'
  try{await im.decode();if(!trigger.isConnected||!listenerReady(s?.factions[2])){mode="idle";return}prepare();seeds();d.showModal();align();mode='open';elapsed=0;start=performance.now();frame=requestAnimationFrame(tick);document.body.classList.add('reading41')}
  catch{mode='idle';alert('Die Ernennung konnte nicht geladen werden. Bitte erneut versuchen.')}
 }

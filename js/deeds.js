@@ -34,7 +34,7 @@ function turnBook(back){
 }
 
 const pages=[new Image(),new Image(),new Image()]
-const bookPaths=["../assets/documents/properties/fellburg.png","../assets/documents/properties/blackthorn.png","../assets/documents/properties/scarlett.png"]
+const bookPaths=["assets/documents/properties/fellburg.png","assets/documents/properties/blackthorn.png","assets/documents/properties/scarlett.png"]
 
 let request=0
 async function openBook(i){
@@ -59,7 +59,7 @@ document.addEventListener('click',e=>{
  const i=Number(card.dataset.scroll41),file=thaneDocument(s?.holds?.[i],i)
  if(!file)return
  const ticket=++request
- p.src='../assets/documents/thane/'+file+'.png'
+ p.src='assets/documents/thane/'+file+'.png'
  p.decode().then(()=>{
  if(ticket!==request||!card.isConnected||d.open||ledger.open||file!==thaneDocument(s?.holds?.[i],i))return
  p.alt='Ernennungsurkunde von '+holds[i];d.setAttribute('aria-label',p.alt)

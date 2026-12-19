@@ -1,4 +1,4 @@
-const lineageArt=["../assets/portraits/lucius.webp", "../assets/portraits/aurelia.webp", "", "../assets/portraits/lucia-octavian.webp", "../assets/illustrations/tailoring.webp"];
+const lineageArt=["assets/portraits/lucius.webp", "assets/portraits/aurelia.webp", "", "assets/portraits/lucia-octavian.webp", "assets/illustrations/tailoring.webp"];
 const lineageNames=['Lucius Octavian','Aurelia Octavian','Marcus Varro','Lucia Octavian','Die goldene Nadel'];
 function lineageSource(i){return i===2?familyPeople()[0].img:lineageArt[i]}
 function showLineage(i){

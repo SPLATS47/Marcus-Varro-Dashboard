@@ -34,7 +34,7 @@ document.addEventListener('click',async e=>{
  if(!trigger||busy||modal.open||!guildReady(s?.factions[0]))return
  busy=true
  try{
- img.src='../assets/documents/factions/diebesgilde.png'
+ img.src='assets/documents/factions/diebesgilde.png'
  await img.decode()
  if(!trigger.isConnected||!guildReady(s?.factions[0]))return
  letter.style.setProperty('--art','url("'+img.src+'")')

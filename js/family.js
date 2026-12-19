@@ -21,7 +21,7 @@ function portraitFrame(i,people){
  const p=people[i],kind=i===0?'marcus':i===1?'camilla':'child'
  const sil='<svg class="sil" viewBox="0 0 100 125"><circle cx="50" cy="48" r="20" fill="#403b39"/><path d="M12 112Q14 74 50 74T88 112Z" fill="#403b39"/></svg>'
  const flower='<svg viewBox="0 0 40 40">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="20" cy="10" rx="5" ry="10" fill="#d9b677" stroke="#755322" transform="rotate('+a+' 20 20)"/>').join('')+'<circle cx="20" cy="20" r="6" fill="#fff1bc" stroke="#94652c"/></svg>'
- return '<span class="frame '+(p.name?kind:'vacant')+'" style="--delay:-'+i*2.7+'s">'+(p.img?'<img alt="" src="'+p.img+'">':sil)+(p.name?'<span class="edge"></span><span class="gem">'+(i===0?'<img src="../assets/icons/legendary.png" alt="">':i===1?'':flower)+'</span>':'')+'</span>'
+ return '<span class="frame '+(p.name?kind:'vacant')+'" style="--delay:-'+i*2.7+'s">'+(p.img?'<img alt="" src="'+p.img+'">':sil)+(p.name?'<span class="edge"></span><span class="gem">'+(i===0?'<img src="assets/icons/legendary.png" alt="">':i===1?'':flower)+'</span>':'')+'</span>'
 }
 function showCoverPortrait(){
  const host=id('marcusHost').attachShadow({mode:'open'});

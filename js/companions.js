@@ -81,9 +81,9 @@ async function show(trigger){
  state=demo||s.lycanthropy||'none'
  busy=true
  try{
- if(!im.src)im.src='../assets/documents/factions/gefaehrten.png'
+ if(!im.src)im.src='assets/documents/factions/gefaehrten.png'
  if(state==='active'&&!reduced.matches){
-  if(!beast.src)beast.src='../assets/documents/factions/bestienblut.png'
+  if(!beast.src)beast.src='assets/documents/factions/bestienblut.png'
   await beast.decode()
  }
  await im.decode()

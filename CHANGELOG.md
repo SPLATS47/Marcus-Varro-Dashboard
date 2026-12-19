@@ -1,5 +1,24 @@
 # 📜 Changelog
 
+## V4.2 – 19.12.2026 · Technisches Update
+
+### 🟢 Hinzugefügt
+
+- Spielstandformat V4.2 mit benannten Feldern und Plausibilitätsprüfungen
+- Automatische Tests für Berechnungen, Dokumente, Bilder und mobile Darstellung
+- Update-Prüfung beim Öffnen der Startseite und automatische Sicherung geprüfter Stände
+
+### 🟡 Geändert
+
+- HTML, Gestaltung und Funktionen in separate Dateien aufgeteilt
+- Ältere V4-Spielstände bleiben lesbar. Ein geladener Spielstand bleibt bei der Update-Prüfung geöffnet.
+- Grafiken nach Themen geordnet und alle 155 bisherigen Dateien vorab [archiviert](https://github.com/SPLATS47/Marcus-Varro-Dashboard/tree/adb69214d671b540553f7fb5fc344b263c2cac8c/assets)
+
+### 🔴 Entfernt
+
+- 53 überholte Grafiken aus dem aktiven Bestand, darunter das Roadmap-Symbol
+- Eingebettete Bildkopien aus der Startseite
+
 ## V4.1 – 18.12.2026
 
 ### 🟢 Hinzugefügt

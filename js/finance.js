@@ -42,7 +42,7 @@ function openFinance(){
  }
  section.count32=tick;tick(start)
 }
-const medalArt=["../assets/medals/septim-millionaire.webp", "../assets/medals/my-era.webp", "../assets/medals/all-time.webp"];
+const medalArt=["assets/medals/septim-millionaire.webp", "assets/medals/my-era.webp", "assets/medals/all-time.webp"];
 const medalTargets=[['Septim-Millionär',1000000],['Meine Ära',800001],['All-Time',5000001]];
 const pendingMedals=new Set();
 const medalOptions={light:'Lichtreflex',aura:'Goldschimmer',ruby:'Rubine',particles:'Goldpartikel',spin:'Drehung',bars:'Balken'};

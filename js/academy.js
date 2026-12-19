@@ -69,7 +69,7 @@ document.addEventListener('click',async e=>{
  if(!trigger||busy||d.open||!mageReady(s?.factions[4]))return
  busy=true
  try{
- if(!img.src)img.src='../assets/documents/factions/akademie.png'
+ if(!img.src)img.src='assets/documents/factions/akademie.png'
  await img.decode()
  if(!trigger.isConnected||!mageReady(s?.factions[4]))return
  phase=0;d.showModal();document.body.classList.add('reading41');run(1)
