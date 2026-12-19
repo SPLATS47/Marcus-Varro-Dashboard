@@ -14,6 +14,8 @@ expected.update('assets/documents/thane/'+key+'.png' for key in deeds)
 # JSON references these dynamically. Reserve the known family even in empty saves.
 expected.update('assets/portraits/'+key+'.webp' for key in
                 ['marcus-varro','camilla-valerius','sia','lucia','mikayla','sofie','lorana'])
+# Original signature is reserved even when a document embeds a copy.
+expected.add('assets/signatures/marcus-varro.svg')
 if '--paths' in sys.argv:
     print('\n'.join(sorted(expected)))
     sys.exit(0)

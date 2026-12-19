@@ -17,7 +17,7 @@ dialog[open]{display:flex}dialog::backdrop{background:#0b0605}
 .shade{background:linear-gradient(90deg,#140400ec,#1d020300);opacity:0}
 .glint{position:absolute;left:40%;top:75%;width:18%;height:14.5%;border-radius:50%;opacity:0;mix-blend-mode:screen;background:linear-gradient(112deg,transparent 41%,#ffe8a6bf 50%,transparent 59%) 100% 0/400% 100%}
 #close{position:fixed;right:10px;top:9px;border-radius:50%;width:42px;height:42px;font-size:26px;border:1px solid #ac803e;background:#220e0e}
-</style><dialog aria-label="Legatenpatent"><button id="folio" aria-label="Ernennung von Marcus Varro zum Legaten vergrößern oder verkleinern"><img id="paper"  alt=""><span class="glint"></span><span class="shade"></span><span class="lid"></span><span class="strap"><img src="../assets/v42/signature-64-91ca5e56.png" alt=""></span></button><button id="close" aria-label="Schließen" autofocus>×</button></dialog>
+</style><dialog aria-label="Legatenpatent"><button id="folio" aria-label="Ernennung von Marcus Varro zum Legaten vergrößern oder verkleinern"><img id="paper"  alt=""><span class="glint"></span><span class="shade"></span><span class="lid"></span><span class="strap"><img src="../assets/documents/details/legion-strap.png" alt=""></span></button><button id="close" aria-label="Schließen" autofocus>×</button></dialog>
 `
 
 const q=x=>root.querySelector(x),d=q('dialog'),folio=q('#folio'),reduce=matchMedia('(prefers-reduced-motion: reduce)')

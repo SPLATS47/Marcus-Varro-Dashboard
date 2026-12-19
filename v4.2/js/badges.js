@@ -1,5 +1,5 @@
-const estateImages=["../assets/crests/fellburg-cl056.webp", "../assets/v42/blackthorn-e8c44e46.webp", "../assets/v42/scarlet-ea58ff2e.webp"];
-const categoryIcons={"profil": "../assets/v42/profil-ab479d1f.webp", "entwicklung": "../assets/v42/entwicklung-b3b7e200.webp", "finanzen": "../assets/v42/finanzen-738e4d7a.webp", "ranglisten": "../assets/v42/ranglisten-942abb58.webp", "immobilien": "../assets/v42/immobilien-dae33a54.webp", "fraktionen": "../assets/v42/fraktionen-11a2cbdd.webp", "thanentitel": "../assets/v42/thanentitel-3500609c.webp", "familie": "../assets/v42/familie-5dda7797.webp"};
+const estateImages=["../assets/crests/estates/fellburg.webp?v=cl056", "../assets/crests/estates/blackthorn.webp?v=e8c44e46", "../assets/crests/estates/scarlet.webp?v=ea58ff2e"];
+const categoryIcons={"profil": "../assets/icons/categories/profil.webp?v=ab479d1f", "entwicklung": "../assets/icons/categories/entwicklung.webp?v=b3b7e200", "finanzen": "../assets/icons/categories/finanzen.webp?v=738e4d7a", "ranglisten": "../assets/icons/categories/ranglisten.webp?v=942abb58", "immobilien": "../assets/icons/categories/immobilien.webp?v=dae33a54", "fraktionen": "../assets/icons/categories/fraktionen.webp?v=11a2cbdd", "thanentitel": "../assets/icons/categories/thanentitel.webp?v=3500609c", "familie": "../assets/icons/categories/familie.webp?v=5dda7797"};
 
 const crestGroups={estates:4,factions:5,holds:6}, crestQueue=new Set();
 let crestMotion=!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
