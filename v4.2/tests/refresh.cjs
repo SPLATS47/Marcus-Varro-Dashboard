@@ -1,0 +1,8 @@
+const fs=require('node:fs'), crypto=require('node:crypto')
+const digest=value=>crypto.createHash('sha256').update(value).digest('hex')
+const html=fs.readFileSync('index.html','utf8')
+  .replace(/<meta name="build" content="[^"]+">/,'<meta name="build" content="">')
+  .replace(/(src|href)="((?:js|css)\/[^"?]+)(?:\?v=[a-f0-9]+)?"/g,(_,attr,path)=>attr+'="'+path+'?v='+digest(fs.readFileSync(path)).slice(0,12)+'"')
+const build=digest(html).slice(0,14)
+fs.writeFileSync('index.html',html.replace('name="build" content=""','name="build" content="'+build+'"'))
+fs.writeFileSync('build.json',JSON.stringify({build})+'\n')

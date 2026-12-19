@@ -37,7 +37,41 @@ window.addEventListener('load',async()=>{
    check(homes.scrollWidth<=homes.clientWidth+2,'Überlauf '+w)
   }
   frame.width=375
-  result.textContent='Bestanden · 8 Bereiche, 18 Fertigkeiten, 6 Kinderplätze, 2 Testhäuser, 3 Wappen und Urkunde.'
+  const root=doc.querySelector('#documents41').shadowRoot
+  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+  async function opened(dialog){
+    for(let i=0;i<180&&!dialog.open;i++)await pause(50)
+    check(dialog.open,'Dokument öffnet nicht: '+dialog.id)
+  }
+  const ledger=root.querySelector('#ledger')
+  doc.querySelector('[data-book41="2"]').click()
+  await opened(ledger)
+  check(ledger.getAttribute('aria-label').includes('Scarlet'),'Schiffsregister')
+  if(!win.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    check(root.querySelector('#leaf').getAnimations().length>0,'Buchanimation')
+  root.querySelector('#volume').click()
+  check(ledger.classList.contains('large'),'Buchzoom')
+  ledger.close()
+  doc.querySelector('#section6').open=true
+  doc.querySelector('[data-scroll41="3"]').click()
+  const letter=root.querySelector('#doc')
+  await opened(letter)
+  const paper=root.querySelector('#paper')
+  check(paper.naturalWidth>0&&paper.src.includes('rift-maven'),'Mavens Urkunde')
+  paper.click()
+  check(letter.classList.contains('zoom'),'Urkundenzoom')
+  letter.close()
+  doc.querySelector('#section7').open=true
+  const child=doc.querySelector('#familyHost').shadowRoot.querySelector('.kids button img')
+  await child.decode()
+  check(child.naturalWidth>0,'Kinderporträt')
+  const bad=new DataTransfer()
+  bad.items.add(new File(['{'],'invalid.json',{type:'application/json'}))
+  picker.files=bad.files
+  picker.dispatchEvent(new Event('change',{bubbles:true}))
+  for(let n=0;n<100&&!doc.querySelector('#status').textContent;n++)await pause(30)
+  check(doc.querySelector('#status').textContent.includes('Ungültige JSON')&&homes.isConnected,'Schutz bei Importfehler')
+  result.textContent='Bestanden · 8 Bereiche, 18 Fertigkeiten, 6 Kinderplätze, 2 Testhäuser, 3 Wappen sowie Dokumente, Zoom, Porträt und Fehlerbehandlung.'
   document.body.dataset.test='passed'
  }catch(e){result.textContent='Fehler · '+e.message;document.body.dataset.test='failed'}
 })

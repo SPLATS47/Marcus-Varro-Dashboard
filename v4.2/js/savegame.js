@@ -126,7 +126,8 @@ function applySave(data){
     id('dashboardTitle').focus({preventScroll:true});
     window.scrollTo(0,0);
   }
-  id('status').textContent='';
+  const notes=saveWarnings(comparison.now,previousSave)
+  id('status').textContent=notes.length?'Spielstand geladen. Bitte prüfen: '+notes.join(' · '):''
 }
 
 let loadSequence=0;

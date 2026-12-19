@@ -70,3 +70,25 @@ if(process.env.PRIVATE_SAVES)test('Lokale Spielstände',()=>{
  assert.match(run('propertyPanel()'),/Honigheim/)
  for(const code of ['profile()','skillRows()','finance(comparison.now.wealth,comparison.now.books)','goals(comparison.now.wealth)','badges("holds",holds)','badges("factions",factions)','familyPeople()','renderProperty(2,comparison.now.books[2])'])run(code)
 })
+test('Warnungen bei ungewöhnlichen Änderungen ohne Eingriff in Spielwerte',()=>{
+ load(sample)
+ assert.equal(run('saveWarnings(comparison.now,previousSave).length'),0)
+ const changed=structuredClone(sample)
+ changed.previous.attributes.health=350
+ changed.attributes.health=83
+ changed.previous.skills.archery=80
+ changed.skills.archery=35
+ load(changed)
+ const notes=run('saveWarnings(comparison.now,previousSave).join(" ")')
+ assert.match(notes,/350 → 83/)
+ assert.match(notes,/80 → 35/)
+ assert.doesNotMatch(notes,/100 → 17/)
+ assert.equal(run('s.attributes[1]'),83)
+ assert.equal(run('saveWarnings(comparison.now,null).length'),0)
+})
+test('Alle Jarls, fehlende Ausstellung und Freischaltung',()=>{
+ assert.equal(run(`thaneDocuments.every((options,i)=>options.every((key,variant)=>
+  thaneDocument({state:2,variant},i)===key &&
+  !thaneDocument({state:2,variant,documentIssued:false},i) &&
+  !thaneDocument({state:0,variant},i)))`),true)
+})
