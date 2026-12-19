@@ -542,7 +542,16 @@ summary .category-icon{width:16px;height:16px;vertical-align:-2px;object-fit:con
 }
 @container(max-width:146px){#kpi #passive41 b:has(.change43) img{display:none}}
 
-summary .fresh41{display:inline-block;vertical-align:middle;margin-left:6px;border:1px solid #c5a05985;border-radius:4px;padding:2px 4px;color:#e4c384;background:#1a1715;font:500 9px/1.1 system-ui;letter-spacing:.08em}
+#homes41{margin:16px 0 0;padding:12px;background:#171516;border:1px solid #c5a05955;border-radius:10px}
+#homes41 summary{font-size:.94rem;color:var(--g)}
+#homes41 p,#homes41 small{display:block;color:#e3ddd1;font-size:.84rem;margin:4px 0 0}
+#homes41 p{margin-top:12px}
+.homeRow41{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #c5a05933;overflow-wrap:anywhere}
+.homeRow41 img{object-fit:contain}
+.homeRow41 strong,#homes41 b{color:#c5a059;font-size:.95rem}
+#homes41 b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.homeSum41{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:13px;font-size:.9rem}
+summary .fresh41,.homeRow41 .fresh41{display:inline-block;vertical-align:middle;margin-left:6px;border:1px solid #c5a05985;border-radius:4px;padding:2px 4px;color:#e4c384;background:#1a1715;font:500 9px/1.1 system-ui;letter-spacing:.08em}
 @media(max-width:410px){#section4>summary:has(.fresh41){font-size:clamp(12px,3.8vw,16px)}}
 #skillList .rankDragon{cursor:help;min-height:32px;font-weight:400;touch-action:manipulation}
 .rankDragon:focus-visible{outline:1px solid #efca81;outline-offset:2px}
@@ -847,6 +856,16 @@ function validate(data){
   for(const x of [...v.estates,...v.holds,...v.factions])requireValue(x.documentIssued==null||typeof x.documentIssued==='boolean','Dokumentenstatus prüfen.')
   v.holds.forEach((x,i)=>numberCheck(x.variant??0,deeds41[i].length-1))
   requireValue(['none','active','cured','lord'].includes(v.vampirism??'none')&&['none','active','cured'].includes(v.lycanthropy??'none'),'Verwandlungsstatus prüfen.')
+  v.homes??=[];
+  requireValue(Array.isArray(v.homes),'Hausliste prüfen.');
+  const houseIDs=new Set();
+  let totalCost=0;
+  for(const h of v.homes){
+    requireValue([h?.id,h?.name,h?.location].every(x=>typeof x==='string'&&x.trim().length>0)&&!houseIDs.has(h.id),'Hausangaben prüfen.');
+    houseIDs.add(h.id);
+    numberCheck(h.hold,8);numberCheck(h.cost);
+    totalCost+=h.cost;requireValue(Number.isSafeInteger(totalCost));
+  }
   choices72(v);
   for(const item of v.factions) requireValue(typeof item.rank==='string');
   requireValue(v.marcus && v.spouse && typeof v.spouse.date==='string', 'Familienangaben fehlen.');
@@ -1015,7 +1034,7 @@ function familyFresh41(person){
 }
 function summaryFresh41(i){
  const group=['estates','factions','holds'][i-4]
- const yes=group?s[group].some((_,j)=>fresh69(group,j)):i===7&&(familyFresh41(s.spouse)||s.children.some(c=>c.name&&familyFresh41(c)))
+ const yes=group?s[group].some((_,j)=>fresh69(group,j))||(i===4&&owned41().some(newHome41)):i===7&&(familyFresh41(s.spouse)||s.children.some(c=>c.name&&familyFresh41(c)))
  return yes?'<span class="fresh41">NEU</span>':''
 }
 function label69(group,i){return fresh69(group,i)?'<span class="new69">NEU</span>':''}
@@ -1062,7 +1081,7 @@ function snap43(v){
   stages:v.estates?.map(x=>x.stage),leg:v.legendaryHistory?.map(h=>h.length),
   factions:v.factions?.map(x=>[x.state,x.rank]),holds:v.holds?.map(x=>x.state),
   family:v.children&&[null,v.spouse,...v.children].map(c=>c&&[c.name||'',c.date]),
-  peak:v.wealthPeak,details69:details69(v),vampirism:v.vampirism||(v.factions?.[8]?.rank==='Vampirfürst'?'active':'none'),lycanthropy:v.lycanthropy||'none'}
+  homeIDs:Array.isArray(v.homes)?v.homes.filter(h=>h?.owned!==false).map(h=>h.id):[],peak:v.wealthPeak,details69:details69(v),vampirism:v.vampirism||(v.factions?.[8]?.rank==='Vampirfürst'?'active':'none'),lycanthropy:v.lycanthropy||'none'}
 }
 function compare43(v){
  const now=snap43(v)
@@ -1122,9 +1141,19 @@ function select43(i){
  panel.hidden=next<0
  panel.innerHTML=next<0?'':estate43(next,accounting(s.estates[next]))
 }
+function owned41(){return (s.homes||[]).filter(h=>h.owned!==false)}
+function newHome41(h){
+ return !!prev43&&Array.isArray(prev43.homeIDs)&&!prev43.homeIDs.includes(h.id)&&
+ (prev43.date<today()||prev43.date===today()&&prev43.time<=s.time)
+}
+function homesPanel41(){
+ const list=owned41(),mark='<span class="fresh41">NEU</span>'
+ const rows=list.map(h=>'<div class="homeRow41"><img width="30" height="34" alt="" src="'+holdImages[h.hold]+'"><div><strong>'+escapeText(h.name)+'</strong>'+(newHome41(h)?mark:'')+'<small>'+escapeText(h.location)+'</small></div><b>'+gold(h.cost)+'</b></div>').join('')
+ return '<details id="homes41"><summary>Sonstige Immobilien · '+list.length+(list.some(newHome41)?mark:'')+'</summary>'+(rows||'<p>Noch keine Häuser eingetragen.</p>')+(list.length?'<div class="homeSum41">Investitionssumme gesamt<b>'+gold(list.reduce((t,h)=>t+h.cost,0))+'</b></div>':'')+'</details>'
+}
 function propertyPanel(){
  const cards=properties.map((name,i)=>'<button type="button" data-estate="'+i+'" aria-pressed="false" aria-expanded="false" aria-controls="estateDetails" aria-label="'+name+(fresh69('estates',i)?', neu':'')+'" title="'+name+'" onclick="select43('+i+')">'+shield('estates',i,s.estates[i].stage,estateImages[i])+'<span class="estateName41">'+escapeText(name)+'</span></button>')
- return crestGrid(cards.join(''))+'<div id="estateDetails" hidden></div>'
+ return crestGrid(cards.join(''))+'<div id="estateDetails" hidden></div>'+homesPanel41()
 }
 function estate43(i,b){
  const item=s.estates[i],old=prev43?.books?.[i],stage=prev43?.stages?.[i]
