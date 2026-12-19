@@ -294,12 +294,12 @@ span:before,span:after{content:'';height:1px;width:19%;background:linear-gradien
 .sign{display:flex;justify-content:center;gap:5%;align-items:end}
 .sign div{width:34%;font:2.55cqw cinzel;letter-spacing:.05em}
 .sign img,.sign em{height:12cqw;display:block;width:100%;object-fit:contain}
-.sign em{font:6cqw/2.2 great-vibes;white-space:nowrap;transform:rotate(-5deg)}
+.sign em{font:4.95cqw/13cqw great-vibes;letter-spacing:normal;white-space:nowrap;transform:rotate(-5deg)}
 .sign{justify-content:center;gap:3%}.sign div{width:31%}.sign b{display:block;border-top:1px solid #82522288;padding-top:1cqw;font-weight:400}
 button{color:#ecd39b;letter-spacing:.08em;background:#21181a;border:1px solid #9c784c;border-radius:4px;padding:10px 20px;cursor:pointer;font:13px cinzel}
 path{fill:none;stroke:#fff9cb;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px orange);stroke-dasharray:12 100;opacity:0}
 i{position:absolute;left:34%;width:32%;aspect-ratio:1;top:78.5%;background:radial-gradient(#ffbd65aa,transparent 65%);mix-blend-mode:screen;opacity:0}
-main:not(.play){opacity:0}.play{animation:appear 1.25s both}.play path{animation:vow 1.75s .35s ease-in-out both}.play section:not(.sign){animation:ink 1.35s var(--t) both}.play .sign img,.play .sign em{animation:write 1.2s 2.45s both}.play .sign em{animation-delay:3s}.play i{animation:wax 1.4s 4s both}
+main:not(.play){opacity:0}.play{animation:appear 1.25s both}.play path{animation:vow 1.75s .35s ease-in-out both}.play section:not(.sign){animation:ink 1.35s var(--t) both}.play .sign img,.play .sign em{animation:write 1.2s 2.45s both}.play .sign em{animation:signature 1.2s 3s backwards}@keyframes signature{from{clip-path:inset(-10% 110% -10% -10%)}to{clip-path:inset(-10%)}}.play i{animation:wax 1.4s 4s both}
 @keyframes appear{from{opacity:0;transform:translateY(12px);filter:brightness(.5)}}
 @keyframes vow{0%{stroke-dashoffset:13}25%,80%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes ink{from{opacity:0;filter:blur(3px)}}
