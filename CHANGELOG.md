@@ -9,12 +9,16 @@
 - Dezentes „Neu“ bei Erwerb, Rangwechsel oder Statusänderung für genau einen Spielstandvergleich
 - Fünf Fraktionsstatus mit farbiger Kennzeichnung und Sperre bei endgültiger Gegenentscheidung
 - Erklärung des Legendär-Symbols per Maus oder Fingertipp
+- Einklappbare Übersicht „Sonstige Immobilien“ mit Wappen, Standort und Anzahl der erworbenen Häuser
+- Gesamtpreis je Haus inklusive Einrichtung und Investitionssumme aller privaten Häuser
+- „NEU“ bei neu erworbenen Häusern und neuen Familienmitgliedern
 
 ### 🟡 Geändert
 
 - Dokumente direkt über Wappen und bestehende Einträge öffnen
 - Fortschritt nach einem Legendär-Aufstieg ab Stufe 15 berechnen
-- Änderungen bei Attributen und Vermögen rechts neben dem Wert anzeigen
+- Änderungen bei Attributen, Vermögen und passivem Tageseinkommen rechts neben dem Wert anzeigen
+- „NEU“ auch in den eingeklappten Überschriften für Immobilien, Fraktionen, Thanentitel sowie Ehe und Familie anzeigen
 - Prozentänderungen mit % kennzeichnen
 - Immobiliennamen unter den Wappen und Bardenakademie mittig in der letzten Reihe
 - Spielstand im Kopfbereich laden und „Haus Varro“ im Footer hervorheben
