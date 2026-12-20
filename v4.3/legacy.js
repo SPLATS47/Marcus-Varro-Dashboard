@@ -11,10 +11,10 @@
   if(!s)return
   const d=document.createElement('dialog')
   d.className='deedWindow'
-  d.innerHTML='<button class="dismiss" aria-label="Schließen">×</button><iframe title="Testament" src="v4.3/testament.html" style="width:min(98vw,620px);height:calc(100dvh - 100px)"></iframe>'
+  d.innerHTML='<button class="dismiss" aria-label="Schließen">×</button><iframe title="Testament" src="v4.3/testament.html?v=anteile1" style="width:min(98vw,620px);height:calc(100dvh - 100px)"></iframe>'
   const frame=d.querySelector('iframe')
   frame.onload=()=>{if(d.open)frame.contentWindow.start({
-   wealth:s.safe+s.cash,children:s.children.filter(c=>c.name.trim()).map(c=>c.name.trim().split(/\s+/)[0]),
+   children:s.children.filter(c=>c.name.trim()).map(c=>c.name.trim().split(/\s+/)[0]),
    homes:ownedHomes().map(h=>h.name),estates:properties.filter((_,i)=>s.estates[i].stage===2),
    vampire:['active','lord'].includes(s.vampirism)
   })}
