@@ -1,6 +1,6 @@
-<!doctype html><html lang="de"><meta charset="UTF-8"><title>V4.2 · Funktionstest mit Beispieldaten</title>
+<!doctype html><html lang="de"><meta charset="UTF-8"><title>V4.3 · Funktionstest mit Beispieldaten</title>
 <style>body{background:#161516;color:#e3c88a;font:16px system-ui}iframe{border:0;max-width:100%;height:760px}</style>
-<h1>V4.2 · Funktionstest</h1>
+<h1>V4.3 · Funktionstest</h1>
 <p id="result">Test läuft …</p>
 <iframe name="dashboardTest" title="Test mit Beispieldaten" width="375" src="../index.html"></iframe>
 <script>
@@ -9,7 +9,10 @@ window.addEventListener('load',async()=>{
  const win=frame.contentWindow,doc=frame.contentDocument
  const check=(condition,label)=>{if(!condition)throw Error(label)}
  try{
-  const file=await (await fetch('sample.json')).text()
+  const sample=await (await fetch('sample.json')).json()
+  sample.children[0].name='Sia'
+  sample.vampirism='active'
+  const file=JSON.stringify(sample)
   const picker=doc.querySelector('#load')
   const transfer=new DataTransfer()
   transfer.items.add(new File([file],'example.json',{type:'application/json'}))
@@ -65,13 +68,37 @@ window.addEventListener('load',async()=>{
   const child=doc.querySelector('#familyHost').shadowRoot.querySelector('.kids button img')
   await child.decode()
   check(child.naturalWidth>0,'Kinderporträt')
+  const portrait=doc.querySelector('#marcusHost').shadowRoot
+  const family=doc.querySelector('#familyHost').shadowRoot
+  async function waitFor(fn,label){
+    for(let i=0;i<100;i++){if(fn())return;await pause(40)}
+    throw Error(label)
+  }
+  portrait.querySelector('#marcus').click()
+  await waitFor(()=>portrait.querySelector('#big img[alt*=Vampir]')?.naturalWidth,'Porträt')
+  portrait.querySelector('.close').click()
+  await waitFor(()=>!portrait.querySelector('#big img[alt*=Vampir]'),'Porträt zurücksetzen')
+  for(const [selector,title] of [['#wife','Hochzeitsurkunde'],['.kids button','Adoptionsurkunde']]){
+    family.querySelector(selector).click()
+    portrait.querySelector('#name button').click()
+    await waitFor(()=>doc.querySelector('.charter iframe')?.contentDocument?.querySelector('main.play h1')?.textContent===title,title)
+    doc.querySelector('.dismiss').click()
+    portrait.querySelector('.close').click()
+    await pause(50)
+  }
+  doc.querySelector('.header-seal').click()
+  await waitFor(()=>doc.querySelector('.deedWindow iframe')?.contentDocument?.querySelector('article h2'),'Testament')
+  const book=doc.querySelector('.deedWindow iframe').contentDocument
+  book.querySelector('#next').click()
+  check(book.querySelector('article').textContent.includes('20 %'),'Erbfolge')
+  doc.querySelector('.dismiss').click()
   const bad=new DataTransfer()
   bad.items.add(new File(['{'],'invalid.json',{type:'application/json'}))
   picker.files=bad.files
   picker.dispatchEvent(new Event('change',{bubbles:true}))
   for(let n=0;n<100&&!doc.querySelector('#status').textContent;n++)await pause(30)
   check(doc.querySelector('#status').textContent.includes('Ungültige JSON')&&homes.isConnected,'Schutz bei Importfehler')
-  result.textContent='Bestanden · 8 Bereiche, 18 Fertigkeiten, 6 Kinderplätze, 2 Testhäuser, 3 Wappen sowie Dokumente, Zoom, Porträt und Fehlerbehandlung.'
+  result.textContent='Bestanden · 8 Bereiche, 18 Fertigkeiten, 6 Kinderplätze, 2 Testhäuser, 3 Wappen sowie Dokumente, Zoom, Porträt, Familienurkunden, Testament und Fehlerbehandlung.'
   document.body.dataset.test='passed'
  }catch(e){result.textContent='Fehler · '+e.message;document.body.dataset.test='failed'}
 })

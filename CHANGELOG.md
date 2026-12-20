@@ -1,5 +1,25 @@
 # 📜 Changelog
 
+## V4.3 – 20.12.2026 · Das Vermächtnis des Hauses Varro
+
+### 🟢 Hinzugefügt
+
+- Hochzeitsurkunde und fünf persönliche Adoptionsurkunden mit animierten Unterschriften
+- Testament über das Familiensiegel mit persönlichem Brief, Besitzübersicht und verborgenem Nachtrag
+- Erbfolge in Prozent, mit gleichmäßiger Aufteilung des Kinderanteils
+- Zustandsabhängige Animationen beim Öffnen von Marcus’ Porträt
+- Automatische Browser-Tests für Porträts, Familienurkunden und Testament
+
+### 🟡 Geändert
+
+- Goldene Namen in der Porträtansicht öffnen die jeweilige Urkunde
+- Urkundendaten und Familienbesitz folgen dem geladenen V4-Spielstand
+- Beim Schließen kehrt Marcus’ Porträt zum Original zurück
+
+### 🔴 Entfernt
+
+- Separate Testseiten und Beispieldaten aus der öffentlichen Ansicht
+
 ## V4.2 – 19.12.2026 · Technisches Update
 
 ### 🟢 Hinzugefügt

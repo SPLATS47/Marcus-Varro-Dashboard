@@ -319,7 +319,6 @@ button.seal img{width:10cqw}
 <main><article></article><aside><img src="../assets/seals/seal.svg" alt=""><h1>Der letzte Wille</h1><div style="font:6cqw great-vibes">Marcus Varro</div></aside></main>
 <nav><button id="prev" aria-label="Zurück">❮</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Weiter">❯</button></nav>
 <script>
-const demo={children:['Sia','Lucia','Mikayla','Sofie','Lorana'],homes:['Honigheim','Brisenheim','Gut Stolzspitze'],estates:['Fellburg','Blackthorn','The Scarlet'],vampire:true}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function shares(kids){
  const family=[['Camilla Valerius',35],['Lucius Octavian',5],['Aurelia Octavian',5],['Lucia Octavian',20]]
@@ -355,5 +354,5 @@ function show(i){
 }
 by('prev').onclick=()=>show(pos-1);by('next').onclick=()=>{if(pos<3)show(pos+1)}
 document.onkeydown=e=>{if(e.key==='ArrowRight')by('next').click();if(e.key==='ArrowLeft')by('prev').click();if(e.key==='Escape')window.frameElement?.closest('dialog')?.close()}
-window.addEventListener("resize",()=>{if(info)show(pos)});if(window===top)start(demo)
+window.addEventListener("resize",()=>{if(info)show(pos)});
 </script></html>

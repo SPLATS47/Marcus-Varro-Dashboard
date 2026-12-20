@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta name="build" content="ff819bd804dfc6">
+<meta name="build" content="467cef25d19b2d">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marcus Varro · Haus Varro</title>
+<title>Marcus Varro · V4.3</title>
 
 <link rel="stylesheet" href="css/dashboard.css?v=2d2cdd3b96a2">
 <script defer src="js/schema.js?v=ead89fdaedb7"></script>
@@ -20,7 +20,7 @@
 <script defer src="js/comparison.js?v=a139f1e950f7"></script>
 <script defer src="js/properties.js?v=3dae8a2db3e0"></script>
 <script defer src="js/factions.js?v=0b470317910b"></script>
-<script defer src="js/family.js?v=c3b494ddd4eb"></script>
+<script defer src="js/family.js?v=f4a5780df46b"></script>
 <script defer src="js/dashboard.js?v=33bd25735b84"></script>
 <script defer src="js/legendHelp.js?v=ef536e028f83"></script>
 <script defer src="js/deeds.js?v=7252f72ca6ea"></script>
@@ -34,7 +34,13 @@
 <script defer src="js/dawnguard.js?v=ca5e7f378009"></script>
 <script defer src="js/volkihar.js?v=ec0f084fde0e"></script>
 <script defer src="js/bards.js?v=1cdfda185cbb"></script>
-<script defer src="js/updates.js?v=95d159f349ef"></script>
+
+<style>
+.deedWindow{width:fit-content;background:none;border:none;padding:0;max-height:none;max-width:none;overflow:visible;margin:auto}
+.deedWindow::backdrop{background:#0d090aeb;backdrop-filter:blur(4px)}
+.deedWindow iframe{border:0;display:block;width:min(95vw,calc((100dvh - 100px)*.66666),760px);aspect-ratio:2/3;height:auto}
+.deedWindow .dismiss{position:absolute;top:-44px;right:0;font-size:22px;padding:0;width:38px;height:38px;color:#ffe5b4;background:#211915}
+.deedWindow.charter iframe{width:min(96vw,calc((100dvh - 100px)*.66666),760px);height:auto;aspect-ratio:2/3}body:has(.deedWindow[open]){overflow:hidden}</style><script defer src="js/legacy.js?v=18300e0421b7"></script><script defer src="js/updates.js?v=95d159f349ef"></script>
 </head>
 <body>
 <header><div class="eyebrow">HIMMELSRAND · 4Ä 201</div><div class="portrait-line"><div id="marcusHost"><img id="cover37" width="160" height="210" alt="Marcus Varro" src="assets/portraits/marcus-varro.webp"></div></div><img class="header-seal" src="assets/seals/seal.svg" alt="Adelssiegel"><h1 id="dashboardTitle" tabindex="-1">Marcus Varro</h1><p id="date" data-save-only hidden><img alt="" src="assets/icons/overview/calendar.webp?v=06185b06"><span id="currentDate"></span></p><div class="save36">
@@ -51,7 +57,7 @@
 <nav data-save-only hidden><button onclick="expandAll(true)">Alle öffnen</button><button onclick="expandAll(false)">Alle schließen</button></nav>
 <main id="main" data-save-only hidden></main>
 
-<dialog id="lineageDetail" aria-labelledby="lineageHeading" onclick="if(event.target===this)this.close()"><button aria-label="Schließen" onclick="this.parentNode.close()">×</button><h3 id="lineageHeading"></h3><div id="treeHost"></div></dialog><footer><div class="house71">Haus Varro</div><small>V4.2 · 2026</small></footer>
+<dialog id="lineageDetail" aria-labelledby="lineageHeading" onclick="if(event.target===this)this.close()"><button aria-label="Schließen" onclick="this.parentNode.close()">×</button><h3 id="lineageHeading"></h3><div id="treeHost"></div></dialog><footer><div class="house71">Haus Varro</div><small>V4.3 · 2026</small></footer>
 <aside id="legendHelp41" hidden role="tooltip"><strong></strong>Die römische Zahl zeigt, wie oft du diese Fertigkeit legendär gemacht hast. Dabei beginnt sie wieder auf Stufe 15 und du erhältst die investierten Perkpunkte zurück.</aside>
 
 <div id="documents41"></div><template id="docsTpl41"><style>*{box-sizing:border-box}button{color:inherit;border:0;background:none;cursor:pointer}dialog{border:none;background:none;overflow:visible;margin:auto;padding:0;color:#ebd39e;max-width:none;max-height:none}dialog::backdrop{background:#090707e8;backdrop-filter:blur(4px)}#sheet{width:min(90vw,53svh,740px);aspect-ratio:2/3;position:relative;isolation:isolate;filter:drop-shadow(0 10px 24px #000b)}#paper{width:100%;display:block;cursor:zoom-in}i{position:absolute;height:4.2%;width:105%;left:-2.5%;border-radius:1%/45%;background:linear-gradient(90deg,#552c13,#ad7034 1%,transparent 3% 97%,#ad7034 99%,#552c13),linear-gradient(#805123,#d39749 11%,#f8d499 31%,#ffedbd 42%,#daa35d 74%,#96521b 92%,#603915);box-shadow:0 3px 6px #35180280;pointer-events:none;opacity:0}#top{top:0}#bottom{bottom:0}#close{position:absolute;right:0;bottom:calc(100% + 6px);font-size:24px;width:44px;height:44px;border-radius:50%;background:#231e1a;border:1px solid #846536}#gleam{position:absolute;inset:67% 42% 20% 39%;border-radius:50%;background:linear-gradient(116deg,transparent 42%,#ffe8b98a 50%,transparent 58%) 100% 0/400% 100%;mix-blend-mode:screen;pointer-events:none;opacity:0}dialog.zoom{width:100vw;height:100dvh;overflow:auto}dialog.zoom #sheet{width:max(145vw,690px);margin:52px auto}dialog.zoom #paper{cursor:zoom-out}dialog.zoom #close{position:fixed;top:6px;right:12px;z-index:5}body:has(dialog[open]){overflow:hidden}@media(max-height:500px){#close{right:-50px;bottom:auto;top:0}}

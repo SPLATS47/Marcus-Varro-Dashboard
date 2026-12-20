@@ -1,4 +1,4 @@
-name: Dashboard V4.2
+name: Dashboard V4.3
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
           compression-level: 0
   release:
     needs: dashboard
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release v4.2'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release v4.3'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -53,9 +53,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: V4.2 veröffentlichen
+      - name: V4.3 veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          awk '/^## V4.1 /{exit} /^## V4.2 /{show=1; next} show' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          gh release create v4.2 --target "$GITHUB_SHA" --title "V4.2 – Technisches Update" --notes-file "$RUNNER_TEMP/notes.md"
+          awk '/^## V4.2 /{exit} /^## V4.3 /{show=1; next} show' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create v4.3 --target "$GITHUB_SHA" --title "V4.3 – Das Vermächtnis des Hauses Varro" --notes-file "$RUNNER_TEMP/notes.md"

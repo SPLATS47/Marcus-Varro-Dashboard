@@ -1,4 +1,4 @@
-"""Audit the V4.2 references and archive candidates without deleting anything."""
+"""Audit the V4.3 references and archive candidates without deleting anything."""
 from pathlib import Path
 import os, re, sys, xml.etree.ElementTree as ET
 
@@ -37,7 +37,7 @@ for path in sorted(assets):
     except Exception as exc:
         errors.append(f'{path}: {exc}')
 unused = sorted(assets-expected)
-report = ['## Bildprüfung V4.2',f'{len(assets)} Bilder · {len(errors)} Fehler · {len(unused)} ohne direkten Verweis',
+report = ['## Bildprüfung V4.3',f'{len(assets)} Bilder · {len(errors)} Fehler · {len(unused)} ohne direkten Verweis',
           '', *errors, '', '### Kandidaten zur Prüfung', 'Ältere Versionen oder weitere Spielstände können diese Bilder benötigen.', '',
           *['- `'+path+'`' for path in unused]]
 print('\n'.join(report))

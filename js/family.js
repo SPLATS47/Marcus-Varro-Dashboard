@@ -54,7 +54,19 @@ function draw(){
 function openPortrait(i){
  selected=i;showDate=false;$('name').textContent=people[i].name;$('big').innerHTML=frame(i)
  $('time').innerHTML=duration(i);$('time').hidden=!people[i].date;$('time').title='Zwischen Dauer und Datum wechseln'
+ const name=$('name')
+ if(i>0 && people[i].date && (i===1 || charterNames.has(people[i].name.toLowerCase()))){
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=people[i].name
+  button.style.cssText='font:inherit;color:inherit;background:none;border:0;text-decoration:underline;text-decoration-color:#c5a05980;text-decoration-thickness:1px;text-underline-offset:5px;padding:4px 8px;cursor:pointer'
+  button.setAttribute('aria-haspopup','dialog')
+  button.setAttribute('aria-label',(i===1?'Hochzeitsurkunde':'Adoptionsurkunde')+' öffnen · '+people[i].name)
+  button.onclick=()=>openCharter(people[i],i===1)
+  name.replaceChildren(button)
+ }
  $('detail').showModal()
+ if(i===0) revealMarcus($('detail'),$('big').firstElementChild,s)
 }
 $('time').onclick=()=>{$('time').innerHTML=duration(selected,showDate=!showDate)}
 
@@ -75,4 +87,78 @@ function burst(i){
   if(!id('section7').open||!host.isConnected)return
   for(const i of newChildren){burst(i+2);newChildren.delete(i)}
  }
+}
+
+function revealMarcus(dialog,frame,save){
+ const wolf=save.lycanthropy==='active'
+ const vampire=['lord','active'].includes(save.vampirism)||(!save.vampirism&&save.factions?.[8]?.rank==='Vampirfürst')
+ if(!wolf&&!vampire)return
+ const layer=document.createElement('span')
+ layer.style.cssText='position:absolute;inset:3px;overflow:hidden;border-radius:5px;pointer-events:none'
+ const face=new Image()
+ face.style.cssText='width:100%;height:100%;display:block;opacity:0'
+ face.alt=wolf?'Marcus Varro mit Bestienblut':'Marcus Varro als Vampirfürst'
+ layer.append(face)
+ frame.querySelector('img').after(layer)
+ dialog.addEventListener('close',()=>layer.remove(),{once:true})
+ face.onload=()=>{
+  if(!dialog.open||!layer.isConnected)return
+  face.style.opacity='1'
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!face.animate)return
+  face.animate([{opacity:0},{opacity:0,offset:.21},{opacity:1,filter:'brightness(.28) saturate(.35)',offset:.62},{opacity:1,filter:'none'}],{duration:2850,easing:'ease-in-out'})
+  function light(style,frames,timing){
+   const el=document.createElement('span')
+   el.style.cssText='position:absolute;opacity:0;'+style
+   layer.append(el)
+   el.animate(frames,timing)
+  }
+  const tone=wolf?'#ffba39':'#ff421c'
+  for(const [x,y] of (wolf?[[42.2,26.7],[56.1,26]]:[[42.4,26.8],[56.3,26.1]])){
+   light('left:'+x+'%;top:'+y+'%;width:7%;height:4%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#ffe784,'+tone+'99 26%,transparent 70%);mix-blend-mode:screen',[{opacity:0},{opacity:.95,offset:.2},{opacity:.26},{opacity:.1}],{delay:1550,duration:2650,iterations:Infinity,direction:'alternate'})
+  }
+  for(let n=0;n<3;n++)light('bottom:'+n*5+'%;left:-30%;width:150%;height:23%;background:radial-gradient(ellipse at 30% 60%,'+(wolf?'#b3d8e6':'#b00d23')+',transparent 52%);mix-blend-mode:screen',[{opacity:0,transform:'translateX(-22%) rotate(-12deg)'},{opacity:.32},{opacity:0,transform:'translateX(42%) rotate(9deg)'}],{delay:850+n*1400,duration:6200,iterations:Infinity})
+ }
+ face.onerror=()=>layer.remove()
+ face.src=wolf?'assets/portraits/marcus-wolf.webp':'assets/portraits/marcus-vampir.webp'
+}
+
+const charterNames=new Set(['lucia','sia','lorana','sofie','mikayla'])
+function openCharter(person,marriage){
+ const title=marriage?'Hochzeitsurkunde':'Adoptionsurkunde'
+ const [day,month,year]=person.date.split('.').map(Number)
+ const date=day+'. '+months[month-1]+' · 4Ä '+year
+ const dialog=document.createElement('dialog')
+ dialog.className='deedWindow charter'
+ dialog.setAttribute('aria-label',title+' · '+person.name)
+ const close=document.createElement('button')
+ close.type='button'
+ close.setAttribute('aria-label','Urkunde schließen')
+ close.className='dismiss'
+ close.textContent='×'
+ const frame=document.createElement('iframe')
+ frame.title=title
+ frame.style.visibility='hidden'
+ frame.src=marriage?'documents/hochzeit.html?v=7b25e4a1aa':'documents/adoption.html?v=c0ae78d233'
+ frame.onload=async()=>{
+  if(!dialog.open)return
+  const doc=frame.contentDocument
+  doc.addEventListener('keydown',e=>{if(e.key==='Escape')dialog.close()})
+  await doc.fonts.ready
+  await Promise.allSettled(Array.from(doc.images,img=>img.decode()))
+  if(!dialog.open)return
+  const field=doc.querySelector(marriage?'section:last-of-type .date,section:nth-last-of-type(2) header':'#date')
+  if(!field||(!marriage&&!frame.contentWindow.setChild(person.name))){
+   dialog.close()
+   return
+  }
+  field.textContent=date
+  frame.style.visibility='visible'
+  frame.contentWindow.play()
+ }
+ close.onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ dialog.onclose=()=>dialog.remove()
+ dialog.append(close,frame)
+ document.body.append(dialog)
+ dialog.showModal()
 }

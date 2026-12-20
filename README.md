@@ -1,11 +1,11 @@
 # 🛡️ Marcus Varro – Skyrim Legacy
 
-*Himmelsrand · 4. Ära*
+[Dashboard öffnen](https://splats47.github.io/Marcus-Varro-Dashboard/) · [V4.3](https://github.com/SPLATS47/Marcus-Varro-Dashboard/releases/tag/v4.3) · [Changelog](CHANGELOG.md)
 
-Marcus Varros persönliches Rollenspiel-Dashboard für Skyrim Special Edition. Lade deinen JSON-Spielstand, um seine Entwicklung zu verfolgen und freigeschaltete Dokumente zu öffnen.
+Marcus Varros persönliches Rollenspiel-Dashboard für Skyrim Special Edition.
 
-[Dashboard öffnen](https://splats47.github.io/Marcus-Varro-Dashboard/) · **[V4.2](https://github.com/SPLATS47/Marcus-Varro-Dashboard/releases/tag/v4.2)** · [Changelog](https://github.com/SPLATS47/Marcus-Varro-Dashboard/blob/main/CHANGELOG.md)
+Wähle **Spielstand laden** und öffne deine JSON-Datei. Bestehende V4-Spielstände bleiben kompatibel.
 
-Wähle im Browser „Spielstand laden“ und öffne deine JSON-Datei. Auch ältere V4-Spielstände funktionieren weiterhin.
+In **Ehe & Familie** öffnest du die Urkunden über den goldenen Namen im vergrößerten Porträt. Das Familiensiegel im Kopfbereich führt zum Testament.
 
 © 2026 SPLATS47 · Haus Varro
